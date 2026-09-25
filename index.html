@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SetLix - Split Expenses Easily</title>
+    <script src="script.js"></script>
+    <script src="ai-chatbot.js"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<!-- =========================================================
+     SETLIX AI CHATBOT
+     ========================================================= -->
+
+<!-- Floating AI Button -->
+
+<button id="setlixAiButton" class="setlix-ai-button" aria-label="Open SetLix AI">
+    <span class="ai-button-icon">✦</span>
+    <span class="ai-button-text">SetLix AI</span>
+</button>
+
+<!-- AI Chat Window -->
+
+<div id="setlixAiChat" class="setlix-ai-chat">
+
+```
+<!-- Chat Header -->
+<div class="setlix-ai-header">
+
+    <div class="setlix-ai-header-left">
+        <div class="setlix-ai-avatar">
+            ✦
+        </div>
+
+        <div>
+            <h3>SetLix AI</h3>
+            <span>
+                <span class="ai-online-dot"></span>
+                Online
+            </span>
+        </div>
+    </div>
+
+    <div class="setlix-ai-header-actions">
+        <button id="setlixClearChat" title="Clear chat">
+            ↻
+        </button>
+
+        <button id="setlixCloseChat" title="Close">
+            ×
+        </button>
+    </div>
+
+</div>
+
+<!-- Chat Messages -->
+<div id="setlixAiMessages" class="setlix-ai-messages">
+
+    <!-- Welcome Message -->
+    <div class="setlix-message ai-message">
+        <div class="setlix-message-avatar">
+            ✦
+        </div>
+
+        <div class="setlix-message-content">
+            <div class="setlix-message-bubble">
+                Hey! 👋 I'm <strong>SetLix AI</strong>.
+
+                <br><br>
+
+                I can help you with:
+                <br>
+                • Expense splitting
+                <br>
+                • Trip expenses
+                <br>
+                • Calculations
+                <br>
+                • SetLix features
+                <br>
+                • General questions
+            </div>
+
+            <span class="setlix-message-time">Now</span>
+        </div>
+    </div>
+
+</div>
+
+<!-- Quick Questions -->
+<div id="setlixQuickQuestions" class="setlix-quick-questions">
+
+    <button data-question="How should I split an expense between friends?">
+        💰 Split expense
+    </button>
+
+    <button data-question="How does SetLix work?">
+        ❓ How SetLix works
+    </button>
+
+    <button data-question="Give me some tips for managing trip expenses.">
+        ✈️ Trip tips
+    </button>
+
+</div>
+
+<!-- Typing Indicator -->
+<div id="setlixTyping" class="setlix-typing">
+
+    <div class="setlix-message-avatar">
+        ✦
+    </div>
+
+    <div class="setlix-typing-bubble">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+</div>
+
+<!-- Chat Input -->
+<div class="setlix-ai-input-area">
+
+    <textarea
+        id="setlixAiInput"
+        placeholder="Ask SetLix AI anything..."
+        rows="1"
+        maxlength="1000"
+    ></textarea>
+
+    <button id="setlixAiSend" class="setlix-ai-send" aria-label="Send message">
+        ➤
+    </button>
+
+</div>
+
+<div class="setlix-ai-footer">
+    SetLix AI can make mistakes. Please verify important calculations.
+</div>
+```
+
+</div>
+
+<body>
+
+    <!-- Background -->
+    <div class="bg-circle circle-1"></div>
+    <div class="bg-circle circle-2"></div>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <div class="logo">
+            <span>₹</span> SetLix
+        </div>
+
+        <nav id="navLinks">
+            <a href="#dashboard">Dashboard</a>
+            <a href="#expenses">Expenses</a>
+            <a href="#friends">Friends</a>
+            <a href="#settlements">Settlements</a>
+        </nav>
+
+        <button class="nav-btn" onclick="openExpenseModal()">
+            + Add Expense
+        </button>
+
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+    </header>
+
+
+    <!-- HERO -->
+    <section class="hero" id="dashboard">
+
+        <div class="hero-content">
+
+            <div class="badge">
+                ✨ Smart Expense Splitting
+            </div>
+
+            <h1>
+                Trips are better when
+                <span>expenses are simple.</span>
+            </h1>
+
+            <p>
+                Add your friends, record expenses and let SetLix
+                automatically calculate who owes whom.
+            </p>
+
+            <div class="hero-buttons">
+                <button class="primary-btn" onclick="openExpenseModal()">
+                    + Add Expense
+                </button>
+
+                <a href="#expenses" class="secondary-btn">
+                    View Expenses →
+                </a>
+            </div>
+
+        </div>
+
+
+        <!-- HERO CARD -->
+        <div class="hero-card">
+
+            <div class="card-top">
+                <div>
+                    <p>Total Trip Expense</p>
+                    <h2 id="heroTotal">₹0</h2>
+                </div>
+
+                <div class="trend">
+                    ↗ <span id="expenseCount">0</span> expenses
+                </div>
+            </div>
+
+            <div class="chart" id="chart"></div>
+
+            <div class="card-bottom">
+                <span>
+                    👥 <b id="heroMembers">1</b> Members
+                </span>
+
+                <span>
+                    💰 <b id="heroShare">₹0</b> / person
+                </span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- STATS -->
+    <section class="stats-section">
+
+        <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <div>
+                <p>Total Expenses</p>
+                <h3 id="totalExpense">₹0</h3>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div>
+                <p>Group Members</p>
+                <h3 id="memberCount">1</h3>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">👤</div>
+            <div>
+                <p>Your Share</p>
+                <h3 id="yourShare">₹0</h3>
+            </div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div>
+                <p>Settled</p>
+                <h3 id="settledAmount">₹0</h3>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- EXPENSES -->
+    <section class="section" id="expenses">
+
+        <div class="section-heading">
+            <div>
+                <p class="small-title">TRANSACTIONS</p>
+                <h2>Recent Expenses</h2>
+            </div>
+
+            <button class="outline-btn" onclick="openExpenseModal()">
+                + Add Expense
+            </button>
+        </div>
+
+        <div id="expenseList" class="expense-list">
+            <!-- Expenses will appear here -->
+        </div>
+
+        <div id="emptyExpenses" class="empty-state">
+            <div>💸</div>
+            <h3>No expenses yet</h3>
+            <p>Add your first expense to start splitting.</p>
+        </div>
+
+    </section>
+
+
+    <!-- FRIENDS -->
+    <section class="section" id="friends">
+
+        <div class="section-heading">
+            <div>
+                <p class="small-title">YOUR GROUP</p>
+                <h2>Friends</h2>
+            </div>
+
+            <button class="outline-btn" onclick="openFriendModal()">
+                + Add Friend
+            </button>
+        </div>
+
+        <div id="friendsGrid" class="friends-grid">
+            <!-- Friends generated by JS -->
+        </div>
+
+    </section>
+
+
+    <!-- SETTLEMENTS -->
+    <section class="section" id="settlements">
+
+        <div class="section-heading">
+            <div>
+                <p class="small-title">CLEAR YOUR DUES</p>
+                <h2>Settlements</h2>
+            </div>
+        </div>
+
+        <div id="settlementList" class="settlement-list">
+            <!-- Settlements generated by JS -->
+        </div>
+
+        <div id="noSettlement" class="empty-state small-empty">
+            <div>🎉</div>
+            <h3>Everyone is settled!</h3>
+            <p>No pending payments.</p>
+        </div>
+        
+    </section>
+
+
+    <!-- ADD EXPENSE MODAL -->
+    <div class="modal" id="expenseModal">
+
+        <div class="modal-box">
+
+            <button class="close-btn" onclick="closeExpenseModal()">
+                ×
+            </button>
+
+            <div class="modal-heading">
+                <div class="modal-icon">💸</div>
+                <div>
+                    <h2>Add Expense</h2>
+                    <p>Split an expense with your friends.</p>
+                </div>
+            </div>
+
+            <form id="expenseForm">
+
+                <label>Expense Name</label>
+                <input
+                    type="text"
+                    id="expenseName"
+                    placeholder="e.g. Dinner at Cafe"
+                    required
+                >
+
+                <label>Amount</label>
+                <input
+                    type="number"
+                    id="expenseAmount"
+                    placeholder="e.g. 1500"
+                    min="1"
+                    required
+                >
+
+                <label>Category</label>
+                <select id="expenseCategory">
+                    <option value="food">🍕 Food</option>
+                    <option value="travel">🚗 Travel</option>
+                    <option value="hotel">🏨 Hotel</option>
+                    <option value="shopping">🛍️ Shopping</option>
+                    <option value="other">💳 Other</option>
+                </select>
+
+                <label>Paid By</label>
+                <select id="paidBy" required></select>
+
+                <label>Split Between</label>
+
+                <div id="splitMembers" class="split-members">
+                    <!-- Members generated here -->
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Add Expense & Split
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- ADD FRIEND MODAL -->
+    <div class="modal" id="friendModal">
+
+        <div class="modal-box small-modal">
+
+            <button class="close-btn" onclick="closeFriendModal()">
+                ×
+            </button>
+
+            <div class="modal-heading">
+                <div class="modal-icon">👥</div>
+                <div>
+                    <h2>Add Friend</h2>
+                    <p>Add someone to your trip.</p>
+                </div>
+            </div>
+
+            <form id="friendForm">
+
+                <label>Friend Name</label>
+
+                <input
+                    type="text"
+                    id="friendName"
+                    placeholder="e.g. Rahul"
+                    required
+                >
+
+                <button type="submit" class="submit-btn">
+                    Add Friend
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <footer>
+        <div class="footer-logo">
+            <span>₹</span> SetLix
+        </div>
+
+        <p>
+            Split smart. Travel more. 💙
+        </p>
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
